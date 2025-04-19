@@ -12,13 +12,12 @@
         </div>
       </div>
       <!--      表格样式-->
-      <el-table :data="tableData" border fit="true" stripe style="width: 100%"  :cell-style="{ textAlign: 'center' }" :header-cell-style="{ textAlign: 'center' }"  >
-        <el-table-column prop="date" label="日期" ></el-table-column>
-        <el-table-column prop="name" label="姓名" ></el-table-column>
-        <el-table-column prop="province" label="省份" ></el-table-column>
-        <el-table-column prop="city" label="市区"></el-table-column>
-        <el-table-column prop="address" label="地址" width="300px" ></el-table-column>
-        <el-table-column fixed="right" label="操作" >
+      <el-table :data="tableData" border style="width: 100%" :fit="true" stripe :cell-style="{ textAlign: 'center' }" :header-cell-style="{ textAlign: 'center' }">
+        <el-table-column prop="userName" label="姓名"></el-table-column>
+        <el-table-column prop="phone" label="手机号"></el-table-column>
+        <el-table-column prop="age" label="年龄"></el-table-column>
+        <el-table-column prop="gender" label="性别"></el-table-column>
+        <el-table-column fixed="right" label="操作">
           <template slot-scope="scope">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
             <el-button type="text" size="small">编辑</el-button>
@@ -45,7 +44,12 @@
 </template>
 
 <script>
+import request from "@/utils/request";
 export default {
+  // 页面加载时调用方法
+  created(){
+    this.load();
+  },
   methods: {
     handleClick(row) {
       console.log(row);
@@ -55,6 +59,16 @@ export default {
     },
     handleCurrentChange(val) {
       console.log(`当前页: ${val}`);
+    },
+    load(){
+      request.get("admin/alldata").then(res => {
+        //   如果调接口成了
+        if (res.code === '0'){//后端Result中我们定义SUCCESS = ‘0’为调用接口成功
+          this.tableData = res.data;
+        } else {//如果不成功，打印出错误信息
+          this.$notify.error(res.msg);//msg是后端定义的属性
+        }
+      })
     }
   },
 
