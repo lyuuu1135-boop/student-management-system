@@ -100,15 +100,15 @@ export default {
       });
     },
     // 点击编辑，打开模态框，回显当前对象的信息
-    edit(row){
+    edit(row) {
       this.dialogVisible = true;
       this.form = row;
     },
     // 点击保存，新增的时候id是空的，判断有没有id，如果没有id的话是新增，如果有id的话 是编辑
-    save(){
-      if (!this.form.id){ //如果没有id 走新增接口
-        request.post("/admin",this.form).then(res =>{ //post请求把form对象传到后端，后端写逻辑把form存到数据库里
-          if (res.code === '0'){ //如果接口调用成功，则把模态框关闭，重新加载一下数据库的数据
+    save() {
+      if (!this.form.id) { //如果没有id 走新增接口
+        request.post("/admin", this.form).then(res => { //post请求把form对象传到后端，后端写逻辑把form存到数据库里
+          if (res.code === '0') { //如果接口调用成功，则把模态框关闭，重新加载一下数据库的数据
             this.$notify.success("新增成功");
             this.dialogVisible = false;
             this.load();
@@ -117,8 +117,8 @@ export default {
           }
         })
       } else {
-        request.post("/admin/edit",this.form).then(res =>{
-          if (res.code === '0'){
+        request.post("/admin/edit", this.form).then(res => {
+          if (res.code === '0') {
             this.$notify.success("修改成功");
             this.dialogVisible = false;
             this.load();
@@ -128,9 +128,8 @@ export default {
         })
       }
     },
-    },
     // 点击新增按钮点击事件调用
-    add(){
+    add() {
       this.form = {};
       this.dialogVisible = true;
     },
@@ -145,7 +144,7 @@ export default {
         }
       });
     },
-
+  },
   // 自定义变量
   data() {
     return {
