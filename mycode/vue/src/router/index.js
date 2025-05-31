@@ -6,8 +6,9 @@ Vue.use(VueRouter)
 
 const routes = [
 
-    {path: '/manager', name: 'manager', component: () => import('../views/ManagerLayout.vue')},
-    {path: '/login', name: 'login', component: () => import('../views/Login.vue'),
+    {path: '/login', name: 'login', component: () => import('../views/Login.vue')},
+    {path: '/register', name: 'register', component: () => import('../views/Register.vue')},
+    {path: '/manager', name: 'manager', component: () => import('../views/ManagerLayout.vue'),
 
   children:[
       {path: 'home', component: () => import('../views/manager/HomeView.vue')},
