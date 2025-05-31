@@ -51,4 +51,9 @@ public class UserService {
         return dbUser;
     }
 
+    public User findById(Integer id) {
+        return userDao.findById(id);
+    }
+
+
 }

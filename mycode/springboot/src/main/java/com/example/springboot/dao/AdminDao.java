@@ -16,4 +16,7 @@ public interface AdminDao extends Mapper<Admin> {
     //    根据用户名查询，查询跟参数相同的用户名 返回一个用户
     @Select("select * from admin where `userName` = #{userName}")
     Admin findByName(@Param("userName") String userName);
+
+    @Select("select * from admin where `id` = #{id}")
+    Admin findById(@Param("id")Integer id);
 }

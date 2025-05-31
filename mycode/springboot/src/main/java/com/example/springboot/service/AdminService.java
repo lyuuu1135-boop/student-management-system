@@ -38,6 +38,11 @@ public class AdminService {
 
         return dbAdmin;
 
+
+    }
+    public Admin findById(Integer id) {
+
+        return adminDao.findById(id);
     }
 
 }
