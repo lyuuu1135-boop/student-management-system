@@ -73,5 +73,15 @@ public class AdminController {
 
     }
 
+    /**
+     * 描述：分页查询
+     */
+    @PostMapping("/page")
+    public Result page(@RequestBody Admin search,
+                       @RequestParam(defaultValue = "1") Integer pageNum,
+                       @RequestParam(defaultValue = "5") Integer pageSize) {
+        return Result.success(adminService.findPage(search, pageNum, pageSize));
+    }
+
 
 }
