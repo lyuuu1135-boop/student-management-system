@@ -48,6 +48,7 @@ import request from "@/utils/request";
 export default {
   // 页面加载时调用方法
   created(){
+    console.log(this.$notify);
     this.load();
   },
   methods: {

@@ -11,8 +11,8 @@ const routes = [
 
   children:[
       {path: 'home', component: () => import('../views/manager/HomeView.vue')},
+      {path: 'user', component: () => import('../views/manager/User.vue')},
       {path: 'admin', component: () => import('../views/manager/Admin.vue')},
-
     ]
   },
 ]
