@@ -35,7 +35,7 @@ router.beforeEach((to ,from, next) => {
         return next("/login");
     }
     let user = localStorage.getItem("user");
-    if (user && to.path !== '/login' && to.path !== '/register' && to.path !== '/front/index') {
+    if (!user && to.path !== '/login' && to.path !== '/register' && to.path !== '/front/index') {
         return next("/login");
     }
     next();
