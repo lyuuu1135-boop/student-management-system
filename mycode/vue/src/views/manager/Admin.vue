@@ -50,7 +50,7 @@
           </el-radio-group>
         </el-form-item>
         <el-form-item label="年龄">
-          <el-input size="small" v-model="form.age" placeholder="请输入手机号"></el-input>
+          <el-input size="small" v-model="form.age" placeholder="请输入年龄"></el-input>
         </el-form-item>
         <el-form-item label="电话">
           <el-input size="small" v-model="form.phone" placeholder="请输入手机号"></el-input>
