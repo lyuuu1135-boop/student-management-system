@@ -40,4 +40,18 @@ public class AdminService {
 
     }
 
+
+
+    public Admin adminEdit(Admin admin) {
+
+        String userName = admin.getUserName();
+//     1.先校验用户名是不是为空： 如果用户名，为空，抛出异常
+        if (ObjectUtil.isEmpty(userName)){
+            throw new CustomException(ResultCode.USERNAME_ISNULL);
+        }
+        adminDao.updateByPrimaryKeySelective(admin);
+
+        return admin;
+    }
+
 }

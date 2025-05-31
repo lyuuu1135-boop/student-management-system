@@ -36,12 +36,14 @@
         <!--        顶部菜单栏-->
         <el-header class="top-header">
           <img src="@/assets/avtar.jpg" alt="" style="width: 40px;border-radius: 50%;margin-right: 10px;">
-          <span style="color: #4c5a73;font-weight: bold;font-size: 14px;margin-right: 20px">王小虎</span>
+          <span style="color: #4c5a73;font-weight: bold;font-size: 14px;margin-right: 20px">欢迎您！{{ user.userName }}</span>
           <el-dropdown>
             <i class="el-icon-setting" style="margin-right: 15px"></i>
             <el-dropdown-menu slot="dropdown">
               <el-dropdown-item>个人中心</el-dropdown-item>
-              <el-dropdown-item>退出登录</el-dropdown-item>
+              <div @click="logout()">
+                <el-dropdown-item>退出登录</el-dropdown-item>
+              </div>
             </el-dropdown-menu>
           </el-dropdown>
 
@@ -58,5 +60,45 @@
 
   </div>
 </template>
-<script lang="ts">
+
+<!--<script lang="ts">-->
+<!--import user from "./manager/User.vue";-->
+<!--import {defineComponent} from "vue";-->
+
+<!--export default defineComponent({-->
+<!--  computed: {-->
+<!--    user() {-->
+<!--      return user-->
+<!--    }-->
+<!--  }-->
+<!--})-->
+
+
+
+<!--</script>-->
+
+<script>
+import request from "@/utils/request";
+
+export default {
+  name: "ManagerLayout",
+
+  data () {
+    return {
+      // 定义User对象，从缓存里取值
+      user: JSON.parse(localStorage.getItem("user") || {}),
+    }
+  },
+
+
+  methods: {
+// 退出登录方法
+    logout() {
+      //主动清除缓存
+      localStorage.removeItem("user");
+      this.$router.push("/login");
+    }
+  }
+
+}
 </script>
