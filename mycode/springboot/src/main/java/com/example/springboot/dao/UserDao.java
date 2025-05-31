@@ -15,5 +15,6 @@ public interface UserDao extends Mapper<User> {
 
     //    根据用户名查询，查询跟参数相同的用户名 返回一个用户
     @Select("select * from user where `userName` = #{userName}")
-    User findByUsername(@Param("userName") String userName);
+    User findByName(@Param("userName") String userName);
+
 }

@@ -5,9 +5,9 @@ import HomeView from '../views/manager/HomeView.vue'
 Vue.use(VueRouter)
 
 const routes = [
+    {path: '/login', name: 'login', component: () => import('../views/Login.vue')},
+    {path: '/manager', name: 'manager', component: () => import('../views/ManagerLayout.vue'),
 
-    {path: '/manager', name: 'manager', component: () => import('../views/ManagerLayout.vue')},
-    {path: '/login', name: 'login', component: () => import('../views/Login.vue'),
 
   children:[
       {path: 'home', component: () => import('../views/manager/HomeView.vue')},

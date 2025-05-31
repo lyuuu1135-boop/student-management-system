@@ -16,7 +16,7 @@
             </el-select>
           </el-form-item>
           <el-form-item>
-            <el-button style="width: 100%;height: 50px;background-color: #17bb94;border-color: #17bb94;color:white" size="large" @click="Login">登录</el-button>
+            <el-button style="width: 100%;height: 50px;background-color: #17bb94;border-color: #17bb94;color:white" size="large" @click="login">登录</el-button>
           </el-form-item>
         </el-form-item>
         <el-form-item style="background-color: #ffffff; border-radius: 10px; display: flex; justify-content: center;align-items: center">
