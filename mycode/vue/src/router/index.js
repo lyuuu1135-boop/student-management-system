@@ -24,4 +24,21 @@ const router = new VueRouter({
   routes
 })
 
+const originalPush = VueRouter.prototype.push
+VueRouter.prototype.push = function push(location) {
+    return originalPush.call(this, location).catch(err => err)
+}
+
+// 路由守卫
+router.beforeEach((to ,from, next) => {
+    if (to.path === '/') {
+        return next("/login");
+    }
+    let user = localStorage.getItem("user");
+    if (!user && to.path !== '/login' && to.path !== '/register' && to.path !== '/front/index') {
+        return next("/login");
+    }
+    next();
+})
+
 export default router
