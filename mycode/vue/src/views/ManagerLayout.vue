@@ -17,7 +17,7 @@
           <el-submenu index="2">
             <template slot="title"><i class="el-icon-user"></i>用户管理</template>
             <el-menu-item index="/manager/admin">管理员管理</el-menu-item>
-            <el-menu-item index="1-2">用户管理</el-menu-item>
+            <el-menu-item index="/manager/user">用户管理</el-menu-item>
           </el-submenu>
           <el-submenu index="3">
             <template slot="title"><i class="el-icon-news"></i>信息管理</template>
@@ -58,3 +58,5 @@
 
   </div>
 </template>
+<script lang="ts">
+</script>

@@ -10,6 +10,7 @@ const routes = [
       {path: 'home', component: () => import('../views/manager/HomeView.vue')},
       {path: 'about', component: () => import('../views/manager/AboutView.vue')},
       {path: 'admin', component: () => import('../views/manager/Admin.vue')},
+      {path: 'user', component: () => import('../views/manager/User.vue')},
     ]
   },
 ]
