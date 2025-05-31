@@ -10,12 +10,12 @@ const routes = [
     {path: '/register', name: 'register', component: () => import('../views/Register.vue')},
     {path: '/manager', name: 'manager', component: () => import('../views/ManagerLayout.vue'),
 
-  children:[
-      {path: 'home', component: () => import('../views/manager/HomeView.vue')},
-      {path: 'user', component: () => import('../views/manager/User.vue')},
-      {path: 'admin', component: () => import('../views/manager/Admin.vue')},
-    ]
-  },
+      children:[
+          {path: 'home', component: () => import('../views/manager/HomeView.vue')},
+          {path: 'user', component: () => import('../views/manager/User.vue')},
+          {path: 'admin', component: () => import('../views/manager/Admin.vue')},
+        ]
+      },
 ]
 
 const router = new VueRouter({
@@ -35,7 +35,7 @@ router.beforeEach((to ,from, next) => {
         return next("/login");
     }
     let user = localStorage.getItem("user");
-    if (!user && to.path !== '/login' && to.path !== '/register' && to.path !== '/front/index') {
+    if (user && to.path !== '/login' && to.path !== '/register' && to.path !== '/front/index') {
         return next("/login");
     }
     next();
