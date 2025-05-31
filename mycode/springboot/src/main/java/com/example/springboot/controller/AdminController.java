@@ -53,5 +53,25 @@ public class AdminController {
 
     }
 
+    /**
+     * 描述：根据ID删除
+     */
+    @DeleteMapping("/{id}")
+    public Result delete(@PathVariable Integer id) {
+        adminService.delete(id);
+        return Result.success();
+    }
+
+    /**
+     * 新增管理员接口
+     */
+    @PostMapping
+    public Result adminRegister(@RequestBody Admin admin){
+
+        return Result.success(adminService.adminRegister(admin));
+
+
+    }
+
 
 }

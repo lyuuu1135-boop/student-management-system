@@ -20,7 +20,10 @@
         <el-table-column fixed="right" label="操作">
           <template slot-scope="scope">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
-            <el-button type="text" size="small" @click="edit(scope.row)">编辑</el-button>
+            <el-button type="text" size="small">编辑</el-button>
+            <el-popconfirm title="确定删除吗？" @confirm="del(scope.row.id)" style="margin-left: 10px">
+              <el-button size="small" type="text" slot="reference">删除</el-button>
+            </el-popconfirm>
           </template>
         </el-table-column>
       </el-table>
@@ -38,8 +41,31 @@
             :total="1000">
         </el-pagination>
       </div>
-
     </div>
+    <el-dialog title="请填写信息" :visible.sync="dialogVisible" width="40%">
+      <el-form :model="form" label-position="right" label-width="100px" style="padding-right: 40px">
+        <el-form-item label="用户名">
+          <el-input size="small" v-model="form.userName" placeholder="请输入用户名"></el-input>
+        </el-form-item>
+        <el-form-item label="性别">
+          <el-radio-group size="small" v-model="form.gender">
+            <el-radio label="男"></el-radio>
+            <el-radio label="女"></el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="年龄">
+          <el-input size="small" v-model="form.age" placeholder="请输入手机号"></el-input>
+        </el-form-item>
+        <el-form-item label="电话">
+          <el-input size="small" v-model="form.phone" placeholder="请输入手机号"></el-input>
+        </el-form-item>
+      </el-form>
+      <div slot="footer" class="dialog-footer">
+        <el-button size="small" @click="dialogVisible = false">取 消</el-button>
+        <el-button size="small" type="primary" @click="save">保 存</el-button>
+      </div>
+    </el-dialog>
+
   </div>
 </template>
 
@@ -100,10 +126,28 @@ export default {
         })
       }
     },
-  },
+    },
+    // 点击新增按钮点击事件调用
+    add(){
+      this.form = {};
+      this.dialogVisible = true;
+    },
+    // 根据ID删除某条数据
+    del(id) {
+      request.delete("/admin/" + id).then(res => {
+        if (res.code === '0') {
+          this.$notify.success('删除成功');
+          this.load();
+        } else {
+          this.$notify.error(res.msg);
+        }
+      });
+    },
 
   data() {
     return {
+      form:{},
+      dialogVisible:false,
       input:'',
       currentPage1: 5,
       currentPage2: 5,
