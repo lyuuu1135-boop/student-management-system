@@ -21,7 +21,7 @@
           </el-submenu>
           <el-submenu index="3">
             <template slot="title"><i class="el-icon-news"></i>信息管理</template>
-            <el-menu-item index="2-1">选项1</el-menu-item>
+            <el-menu-item index="/manager/grade">班级管理</el-menu-item>
             <el-menu-item index="2-2">选项2</el-menu-item>
           </el-submenu>
           <el-submenu index="4">
