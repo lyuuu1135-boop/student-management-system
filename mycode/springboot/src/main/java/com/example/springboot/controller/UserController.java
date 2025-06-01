@@ -66,6 +66,15 @@ public class UserController {
         return Result.success(userService.userEdit(user));
 
     }
+    /**
+     * 修改角色信息
+     */
+    @PostMapping("/changeRole")
+    public Result userRole(@RequestBody User  user){
+
+        return Result.success(userService.userRole(user));
+
+    }
 
 
     /**

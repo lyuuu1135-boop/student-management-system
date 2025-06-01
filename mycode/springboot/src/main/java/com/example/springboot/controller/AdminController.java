@@ -84,4 +84,17 @@ public class AdminController {
     }
 
 
+    /**
+     * 修改角色信息
+     */
+    @PostMapping("/changeRole")
+    public Result adminRole(@RequestBody Admin admin){
+
+        return Result.success(adminService.adminRole(admin));
+
+    }
+
+
 }
+
+

@@ -141,6 +141,7 @@ export default {
       user: JSON.parse(localStorage.getItem("user") || {}),
       form:{},
       dialogVisible:false,
+      dialogRole:false,
       input:'',
       pageNum:1,
       total:0,
