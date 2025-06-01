@@ -3,8 +3,10 @@ package com.example.springboot.service;
 import cn.hutool.core.util.ObjectUtil;
 import com.example.springboot.common.ResultCode;
 import com.example.springboot.common.config.JwtTokenUtils;
+import com.example.springboot.dao.AdminDao;
 import com.example.springboot.dao.UserDao;
 import com.example.springboot.entity.Account;
+import com.example.springboot.entity.Admin;
 import com.example.springboot.entity.User;
 import com.example.springboot.exception.CustomException;
 import com.github.pagehelper.PageHelper;
@@ -19,6 +21,9 @@ public class UserService {
 
     @Resource
     private UserDao userDao;
+
+    @Resource
+    private AdminDao adminDao;
 
     public List<User> GetAll(){
 
@@ -95,6 +100,25 @@ public class UserService {
             throw new CustomException(ResultCode.USERNAME_ISNULL);
         }
         userDao.updateByPrimaryKeySelective(user);
+
+        return user;
+    }
+    public User  userRole(User user) {
+//        1.执行删除操作:在用户表里删除这个用户
+        Integer id = user.getId(); //拿到用户的Id
+        delete(id);
+
+//        2.把这个管理的信息新增到用户表
+        Admin admin = new Admin();
+        admin.setAvatar(user.getAvatar());
+        admin.setPassword(user.getPassword());
+        admin.setRole(1);
+        admin.setUserName(user.getUserName());
+        admin.setAge(user.getAge());
+        admin.setGender(user.getGender());
+        admin.setPhone(user.getPhone());
+
+        adminDao.insertSelective(admin);//把admin新增到管理员数据表
 
         return user;
     }

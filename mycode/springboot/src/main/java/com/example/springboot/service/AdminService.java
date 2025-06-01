@@ -4,8 +4,10 @@ import cn.hutool.core.util.ObjectUtil;
 import com.example.springboot.common.ResultCode;
 import com.example.springboot.common.config.JwtTokenUtils;
 import com.example.springboot.dao.AdminDao;
+import com.example.springboot.dao.UserDao;
 import com.example.springboot.entity.Account;
 import com.example.springboot.entity.Admin;
+import com.example.springboot.entity.User;
 import com.example.springboot.exception.CustomException;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
@@ -19,6 +21,8 @@ public class AdminService {
 
     @Resource
     private AdminDao adminDao;
+    @Resource
+    private UserDao userDao;
 
     public List<Admin> getAll() {
 
@@ -98,6 +102,26 @@ public class AdminService {
     // 根据条件查询的方法
     public List<Admin> findByCondition(Admin search) {
         return adminDao.findBySearch(search);
+    }
+
+    public Admin adminRole(Admin admin) {
+//        1.执行删除操作:在管理员表里删除这个用户
+        Integer id = admin.getId(); //拿到用户的Id
+        delete(id);
+
+//        2.把这个管理的信息新增到用户表
+        User user = new User();
+        user.setAvatar(admin.getAvatar());
+        user.setPassword(admin.getPassword());
+        user.setRole(2);
+        user.setUserName(admin.getUserName());
+        user.setAge(admin.getAge());
+        user.setGender(admin.getGender());
+        user.setPhone(admin.getPhone());
+
+        userDao.insertSelective(user);
+
+        return admin;
     }
 
     public Admin findById(Integer id) {
