@@ -84,12 +84,12 @@
 }
 /*输入框父盒子样式*/
 .input_box{
-    flex: 10;
+    flex: 9;
     text-align: left;
 }
 /*按钮父盒子样式*/
 .button_box{
-    flex:2;
+    flex:4;
     text-align: right
 }
 /*输入框样式*/

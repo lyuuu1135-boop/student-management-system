@@ -14,4 +14,8 @@
 
     </select>
 
+    <select id="selectAll" resultType="com.example.springboot.entity.User">
+        SELECT * FROM user
+    </select>
+
 </mapper>

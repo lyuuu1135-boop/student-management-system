@@ -13,7 +13,8 @@ public enum ResultCode {
     TOKEN_INVALID_ERROR("401", "无效的token"),
     TOKEN_CHECK_ERROR("401", "token验证失败，请重新登录"),
     DATA_LESS("402", "管理员数据小于5"),
-    USERNAME_ISNULL("402","用户名不能为空" );
+    USERNAME_ISNULL("402","用户名不能为空" ),
+    INFO_ISNULL("402", "未查询到数据");
 
     public String code;
     public String msg;

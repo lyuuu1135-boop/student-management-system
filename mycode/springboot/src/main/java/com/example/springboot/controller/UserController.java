@@ -1,16 +1,29 @@
 package com.example.springboot.controller;
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.io.IoUtil;
+import cn.hutool.poi.excel.ExcelUtil;
+import cn.hutool.poi.excel.ExcelWriter;
+import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.poi.excel.ExcelUtil;
 import com.example.springboot.common.Result;
+import com.example.springboot.common.ResultCode;
 import com.example.springboot.entity.User;
+import com.example.springboot.exception.CustomException;
 import com.example.springboot.service.UserService;
 import jakarta.annotation.Resource;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+
+import static com.example.springboot.common.ResultCode.INFO_ISNULL;
 
 @CrossOrigin
 @RestController
@@ -71,6 +84,16 @@ public class UserController {
 
     }
     /**
+     * 修改角色信息
+     */
+    @PostMapping("/changeRole")
+    public Result userRole(@RequestBody User  user){
+
+        return Result.success(userService.userRole(user));
+
+    }
+
+    /**
      * 描述：通过excel批量导入
      */
     @PostMapping("/upload")
@@ -88,8 +111,35 @@ public class UserController {
         return Result.success();
     }
 
-
-
+    /**
+     * 描述：批量导出到excel
+     */
+    @GetMapping("/export")
+    public void export(HttpServletResponse response) throws IOException {
+        List<User> all = userService.GetAll();
+        List<Map<String, Object>> list = new ArrayList<>(all.size());
+        if (CollectionUtil.isEmpty(all)) {
+            throw new CustomException(INFO_ISNULL);
+        }
+        for (User user : all) {
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("用户名", user.getUserName());
+            row.put("性别", user.getGender());
+            row.put("年龄", user.getAge());
+            row.put("电话", user.getPhone());
+            row.put("角色标识", user.getRole());
+            row.put("班级Id", user.getGradeId());
+            list.add(row);
+        }
+        ExcelWriter writer = ExcelUtil.getWriter(true);
+        writer.write(list, true);
+        response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8");
+        response.setHeader("Content-Disposition","attachment;filename=userInfoExcel.xlsx");
+        ServletOutputStream out = response.getOutputStream();
+        writer.flush(out, true);
+        writer.close();
+        IoUtil.close(System.out);
+    }
 
 
 }
