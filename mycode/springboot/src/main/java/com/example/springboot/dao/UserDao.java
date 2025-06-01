@@ -21,5 +21,7 @@ public interface UserDao extends Mapper<User> {
     @Select("select * from user where `userName` = #{userName}")
     User findByName(@Param("userName") String userName);
 
+    List<User> findBySearch(@Param("search") User search);
+
 
 }

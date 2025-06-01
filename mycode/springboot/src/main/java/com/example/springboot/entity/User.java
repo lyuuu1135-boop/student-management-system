@@ -17,4 +17,18 @@ public class User extends Account {
     public void setGradeId(Integer gradeId) {
         this.gradeId = gradeId;
     }
+
+    /**
+     * 班级名
+     */
+    @Transient
+    private String gradeName;
+
+    public String getGradeName() {
+        return gradeName;
+    }
+
+    public void setGradeName(String gradeName) {
+        this.gradeName = gradeName;
+    }
 }
