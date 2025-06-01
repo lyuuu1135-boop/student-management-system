@@ -15,7 +15,7 @@ const routes = [
           {path: 'user', component: () => import('../views/manager/User.vue')},
           {path: 'admin', component: () => import('../views/manager/Admin.vue')},
           {path: 'grade', component: () => import('../views/manager/Grade.vue')},
-
+          {path: 'news', component: () => import('../views/manager/News.vue')},
       ]
       },
 ]
