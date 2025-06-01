@@ -9,12 +9,14 @@
           <el-button type="success" size="small" style="border-radius: 1px;width: 100px;text-align: center" @click="load" >查询</el-button>
         </div>
         <div style="flex:2;text-align: right">
-          <el-button type="success" size="small" style="border-radius: 1px;width: 100px;text-align: center" @click="add">新增</el-button>
+          <el-button type="success" size="small" style="border-radius: 1px;width: 100px;text-align: center margin-right:10px"@click="add">新增</el-button>
+          <el-upload :action="'http://localhost:9090/user/upload?token=' + token" style="display: inline-block" :on-success="impSuccessUpload" :show-file-list="false">
+            <el-button size="small" type="primary" >导入excel</el-button>
+          </el-upload>
         </div>
       </div>
       <!--      表格样式-->
       <el-table :data="tableData" border  stripe style="width: 100%"  :cell-style="{ textAlign: 'center' }" :header-cell-style="{ textAlign: 'center' }"  >
-        <el-table-column prop="id" label="ID" ></el-table-column>
         <el-table-column label="头像">
           <template v-slot="scope">
             <el-image :src="scope.row.avatar" :preview-src-list="[scope.row.avatar]" style="width: 50px; height: 50px; border-radius: 50%"></el-image>
@@ -23,7 +25,7 @@
         <el-table-column prop="userName" label="姓名" ></el-table-column>
         <el-table-column prop="gender" label="性别" ></el-table-column>
         <el-table-column prop="age" label="年龄"></el-table-column>
-        <el-table-column prop="phone" label="电话" width="300px" ></el-table-column>
+        <el-table-column prop="phone" label="电话"></el-table-column>
         <el-table-column prop="gradeId" label="所属班级" ></el-table-column>
         <el-table-column fixed="right" label="操作" >
           <template slot-scope="scope">
@@ -118,7 +120,7 @@ export default {
       total: 0,
       search: {},
       gradeData:[],
-
+      token: localStorage.getItem("token"),
     }
   },
   // 页面加载时调用方法
@@ -208,6 +210,10 @@ export default {
           }
         })
       }
+    },
+    impSuccessUpload() {
+      this.$notify.success('导入成功');
+      this.load();
     },
 
     handleAvatarSuccess(res) {

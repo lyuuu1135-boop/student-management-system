@@ -1,5 +1,7 @@
 package com.example.springboot.entity;
 
+import cn.hutool.core.annotation.Alias;
+
 import javax.persistence.*;
 
 /**
@@ -12,35 +14,41 @@ public class Account {
     /**
      * 用户名
      */
+    @Alias("用户名")
     @Column(name = "userName")
     private String userName;
     /**
      * 电话
      */
+    @Alias("电话")
     @Column(name = "phone")
     private String phone;
 
     /**
      * 密码
      */
+
     @Column(name = "password")
     private String password;
 
     /**
      * 年龄
      */
+    @Alias("年龄")
     @Column(name = "age")
     private Integer age;
 
     /**
      * 性别
      */
+    @Alias("性别")
     @Column(name = "gender")
     private String gender;
 
     /**
      * 角色标识
      */
+    @Alias("角色标识")
     @Column(name = "role")
     private Integer role;
 
@@ -106,6 +114,7 @@ public class Account {
     public void setRole(Integer role) {
         this.role = role;
     }
+
     public String getAvatar() {
         return avatar;
     }
@@ -113,5 +122,4 @@ public class Account {
     public void setAvatar(String avatar) {
         this.avatar = avatar;
     }
-
 }

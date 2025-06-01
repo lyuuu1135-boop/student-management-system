@@ -1,10 +1,16 @@
 package com.example.springboot.controller;
 
+import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.poi.excel.ExcelUtil;
 import com.example.springboot.common.Result;
 import com.example.springboot.entity.User;
 import com.example.springboot.service.UserService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.util.List;
 
 import java.util.List;
 
@@ -67,13 +73,21 @@ public class UserController {
 
     }
     /**
-     * 修改角色信息
+     * 描述：通过excel批量导入
      */
-    @PostMapping("/changeRole")
-    public Result userRole(@RequestBody User  user){
-
-        return Result.success(userService.userRole(user));
-
+    @PostMapping("/upload")
+    public Result upload(MultipartFile file) throws IOException {
+        List<User> infoList = ExcelUtil.getReader(file.getInputStream()).readAll(User.class);
+        if (!CollectionUtil.isEmpty(infoList)) {
+            for (User info : infoList) {
+                try {
+                    userService.userRegister(info);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+        return Result.success();
     }
 
 
