@@ -44,10 +44,6 @@ public class AdminService {
 
 
     }
-    public Admin findById(Integer id) {
-
-        return adminDao.findById(id);
-    }
 
 
 
@@ -79,6 +75,9 @@ public class AdminService {
         if (ObjectUtil.isNotEmpty(dbAdmin)) {
             throw new CustomException(ResultCode.USER_EXIST_ERROR);
         }
+        if (ObjectUtil.isEmpty(admin.getAvatar())) {
+            admin.setAvatar("http://localhost:9090/files/default.jpg");
+        }
         adminDao.insertSelective(admin);
         return admin;
     }
@@ -99,6 +98,11 @@ public class AdminService {
     // 根据条件查询的方法
     public List<Admin> findByCondition(Admin search) {
         return adminDao.findBySearch(search);
+    }
+
+    public Admin findById(Integer id) {
+
+        return adminDao.findById(id);
     }
 
 }

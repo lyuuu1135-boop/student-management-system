@@ -44,6 +44,12 @@ public class Account {
     @Column(name = "role")
     private Integer role;
 
+    /**
+     * 头像
+     */
+    @Column(name = "avatar")
+    private String avatar;
+
 
     public Integer getId() {
         return id;
@@ -99,6 +105,13 @@ public class Account {
 
     public void setRole(Integer role) {
         this.role = role;
+    }
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
     }
 
 }

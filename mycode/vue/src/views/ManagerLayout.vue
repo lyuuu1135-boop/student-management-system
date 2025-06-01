@@ -35,7 +35,7 @@
       <el-container class="right-container">
         <!--        顶部菜单栏-->
         <el-header class="top-header">
-          <img src="@/assets/avtar.jpg" alt="" style="width: 40px;border-radius: 50%;margin-right: 10px;">
+          <img :src="user.avatar" alt="" style="width: 40px; height:40px;border-radius: 50%;margin-right: 10px;">
           <span style="color: #4c5a73;font-weight: bold;font-size: 14px;margin-right: 20px">欢迎您，{{ user.userName }}</span>
           <el-dropdown>
             <i class="el-icon-setting" style="margin-right: 15px"></i>

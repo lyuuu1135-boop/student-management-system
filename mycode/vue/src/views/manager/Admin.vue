@@ -14,6 +14,11 @@
       </div>
       <!--      表格样式-->
       <el-table :data="tableData" border style="width: 100%" :fit="true" stripe :cell-style="{ textAlign: 'center' }" :header-cell-style="{ textAlign: 'center' }">
+        <el-table-column label="头像">
+          <template v-slot="scope">
+            <el-image :src="scope.row.avatar" :preview-src-list="[scope.row.avatar]" style="width: 50px; height: 50px; border-radius: 50%"></el-image>
+          </template>
+        </el-table-column>
         <el-table-column prop="userName" label="姓名"></el-table-column>
         <el-table-column prop="phone" label="手机号"></el-table-column>
         <el-table-column prop="age" label="年龄"></el-table-column>
@@ -43,6 +48,16 @@
     </div>
     <el-dialog title="请填写信息" :visible.sync="dialogVisible" width="40%">
       <el-form :model="form" label-position="right" label-width="100px" style="padding-right: 40px">
+        <el-form-item label="头像">
+          <el-upload
+              class="avatar-uploader"
+              action="http://localhost:9090/files/upload"
+              :show-file-list="false"
+              :on-success="handleAvatarSuccess">
+            <img v-if="form.avatar" :src="form.avatar" class="avatar">
+            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+          </el-upload>
+        </el-form-item>
         <el-form-item label="用户名">
           <el-input size="small" v-model="form.userName" placeholder="请输入用户名"></el-input>
         </el-form-item>
@@ -146,6 +161,9 @@ export default {
           this.$notify.error(res.msg);
         }
       });
+    },
+    handleAvatarSuccess(res) {
+      this.form.avatar = res.data;
     },
   },
   // 自定义变量
