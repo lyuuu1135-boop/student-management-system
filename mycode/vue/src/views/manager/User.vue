@@ -34,6 +34,9 @@
             <el-popconfirm title="确定删除吗？" @confirm="del(scope.row.id)" style="margin-left: 10px">
               <el-button size="small" type="text" slot="reference">删除</el-button>
             </el-popconfirm>
+            <el-popconfirm title="修改之后，该用户所有相关信息都会删除，确定修改吗？" @confirm="changeRole(scope.row)" style="margin-left: 10px">
+              <el-button size="small" type="text" slot="reference">修改权限</el-button>
+            </el-popconfirm>
           </template>
         </el-table-column>
       </el-table>
@@ -85,6 +88,19 @@
       <div slot="footer" class="dialog-footer">
         <el-button size="small" @click="dialogVisible = false">取 消</el-button>
         <el-button size="small" type="primary" @click="save">保 存</el-button>
+      </div>
+    </el-dialog>
+    <el-dialog title="请填写信息" :visible.sync="dialogRole" width="40%">
+      <el-form :model="form" label-position="right" label-width="100px" style="padding-right: 40px">
+        <el-form-item label="权限修改为">
+          <el-radio-group size="small" v-model="form.role">
+            <el-radio lable="1" >管理员</el-radio>
+          </el-radio-group>
+        </el-form-item>
+      </el-form>
+      <div slot="footer" class="dialog-footer">
+        <el-button size="small" @click="dialogVisible = false">取 消</el-button>
+        <el-button size="small" type="primary" @click="change">保 存</el-button>
       </div>
     </el-dialog>
   </div>
@@ -203,6 +219,23 @@ export default {
     handleAvatarSuccess(res) {
       this.form.avatar = res.data;
     },
+    // 点击修改权限，打开模态框，回显当前对象的信息
+    changeRole(row) {
+      this.form = JSON.parse(JSON.stringify(row));
+      this.dialogRole = true;
+    },
+    change(){
+      request.post("/user/changeRole", this.form).then(res => {
+        if (res.code === '0') {
+          this.$notify.success("角色修改成功");
+          this.dialogRole = false;
+          this.load();
+        } else {
+          this.$notify.error(res.msg); // 如果不成功，返回报错信息
+        }
+      })
+
+    }
 
 
   },
