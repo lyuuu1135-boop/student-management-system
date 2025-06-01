@@ -6,6 +6,8 @@ import com.example.springboot.service.UserService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @CrossOrigin
 @RestController
 @RequestMapping("/user")
@@ -63,6 +65,20 @@ public class UserController {
 
         return Result.success(userService.userEdit(user));
 
+    }
+
+
+    /**
+     * 描述：批量删除
+     */
+    @PostMapping("/delBatch")
+    public Result delBatch(@RequestBody List<User> list){
+//        后端拿到前端传过来的集合，执行循环删除操作
+        for (User user : list) {
+//            调用Service层已经写好的删除方法
+            userService.delete(user.getId());
+        }
+        return Result.success();
     }
 
 
