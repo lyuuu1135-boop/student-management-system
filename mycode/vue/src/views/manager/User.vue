@@ -11,10 +11,10 @@
             <el-button slot="reference" size="small" type="danger" style="margin-left: 10px;border-radius: 1px;width: 100px;text-align: center">批量删除</el-button>
           </el-popconfirm>
         </div>
-        <div style="flex:2;text-align: right">
+        <div style="display:flex;">
           <el-button type="success" size="small" style="border-radius: 1px;width: 100px;text-align: center" @click="add">新增</el-button>
           <el-upload :action="'http://localhost:9090/user/upload?token=' + token" style="display: inline-block" :on-success="impSuccessUpload" :show-file-list="false">
-            <el-button style="margin-right: 10px" size="small" type="primary" >导入excel</el-button>
+            <el-button style="margin-right: 10px;border-radius: 1px;margin-left: 10px" size="small" type="primary" >导入excel</el-button>
           </el-upload>
           <el-button size="small" type="warning" @click="exp" style="border-radius: 1px;width: 100px;text-align: center">导出excel</el-button>
         </div>
@@ -36,7 +36,6 @@
         <el-table-column prop="age" label="年龄"></el-table-column>
         <el-table-column prop="phone" label="电话" width="300px" ></el-table-column>
         <el-table-column prop="gradeName" label="所属班级" width="300px" ></el-table-column>
-        <el-table-column prop="gradeId" label="所属班级" ></el-table-column>
         <el-table-column fixed="right" label="操作" >
           <template slot-scope="scope">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>
