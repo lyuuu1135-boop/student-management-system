@@ -14,7 +14,7 @@
             <template slot="title"><i class="el-icon-user"></i>系统首页</template>
             <el-menu-item index="/manager/home">系统首页</el-menu-item>
           </el-submenu>
-          <el-submenu index="2">
+          <el-submenu index="2" v-if="user.role === 1">
             <template slot="title"><i class="el-icon-user"></i>用户管理</template>
             <el-menu-item index="/manager/admin">管理员管理</el-menu-item>
             <el-menu-item index="/manager/user">用户管理</el-menu-item>

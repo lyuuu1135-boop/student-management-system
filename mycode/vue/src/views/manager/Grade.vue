@@ -9,7 +9,7 @@
           <el-button type="success" size="small" style="border-radius: 1px;width: 100px;text-align: center" @click="load">查询</el-button>
         </div>
         <div style="flex:2;text-align: right">
-          <el-button type="success" size="small" style="border-radius: 1px;width: 100px;text-align: center" @click="add">新增</el-button>
+          <el-button type="success" size="small" style="border-radius: 1px;width: 100px;text-align: center" @click="add" v-if="user.role === 1">新增</el-button>
         </div>
       </div>
       <!--      表格样式-->
@@ -17,7 +17,7 @@
         <el-table-column prop="id" label="班级ID"></el-table-column>
         <el-table-column prop="gradeName" label="班级名"></el-table-column>
         <el-table-column prop="brief" label="简介"></el-table-column>
-        <el-table-column fixed="right" label="操作">
+        <el-table-column fixed="right" label="操作" v-if="user.role === 1">
           <template slot-scope="scope">
             <el-button type="text" size="small" @click="edit(scope.row)">编辑</el-button>
             <el-popconfirm title="确定删除吗？" @confirm="del(scope.row.id)" style="margin-left: 10px">
@@ -137,6 +137,8 @@ export default {
   // 自定义变量
   data() {
     return {
+      // 定义User对象，从缓存里取值
+      user: JSON.parse(localStorage.getItem("user") || {}),
       form:{},
       dialogVisible:false,
       input:'',
