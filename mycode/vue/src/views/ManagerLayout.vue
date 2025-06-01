@@ -22,7 +22,8 @@
           <el-submenu index="3">
             <template slot="title"><i class="el-icon-news"></i>信息管理</template>
             <el-menu-item index="/manager/grade">班级管理</el-menu-item>
-            <el-menu-item index="2-2">选项2</el-menu-item>
+            <el-menu-item index="/manager/activity">活动管理</el-menu-item>
+            <el-menu-item index="/manager/record">预约管理</el-menu-item>
           </el-submenu>
           <el-submenu index="4">
             <template slot="title"><i class="el-icon-set-up"></i>系统设置</template>
