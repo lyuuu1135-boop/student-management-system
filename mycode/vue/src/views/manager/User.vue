@@ -7,6 +7,9 @@
         <div style="flex: 10;text-align: left">
           <el-input placeholder="请输入查询内容" size="small"  v-model="search.userName" style="width: 20%; margin-right: 20px"><i slot="suffix" class="el-input__icon el-icon-search"></i></el-input>
           <el-button type="success" size="small" style="border-radius: 1px;width: 100px;text-align: center" @click="load" >查询</el-button>
+          <el-popconfirm title="确定删除这些数据吗？" @confirm="delBatch()">
+            <el-button slot="reference" size="small" type="danger" style="margin-left: 10px;border-radius: 1px;width: 100px;text-align: center">批量删除</el-button>
+          </el-popconfirm>
         </div>
         <div style="flex:2;text-align: right">
           <el-button type="success" size="small" style="border-radius: 1px;width: 100px;text-align: center" @click="add">新增</el-button>
@@ -17,7 +20,11 @@
         </div>
       </div>
       <!--      表格样式-->
-      <el-table :data="tableData" border  stripe style="width: 100%"  :cell-style="{ textAlign: 'center' }" :header-cell-style="{ textAlign: 'center' }"  >
+      <!--      表格样式-->
+      <el-table :data="tableData" border  stripe style="width: 100%"
+                :cell-style="{ textAlign: 'center' }" :header-cell-style="{ textAlign: 'center' }"
+                @selection-change="handleSelectionChange" :row-key="getRowKeys">
+        <el-table-column ref="table" type="selection"  align="center" :reserve-selection="true" ></el-table-column>
         <el-table-column prop="id" label="ID" ></el-table-column>
         <el-table-column label="头像">
           <template v-slot="scope">
@@ -28,6 +35,7 @@
         <el-table-column prop="gender" label="性别" ></el-table-column>
         <el-table-column prop="age" label="年龄"></el-table-column>
         <el-table-column prop="phone" label="电话" width="300px" ></el-table-column>
+        <el-table-column prop="gradeName" label="所属班级" width="300px" ></el-table-column>
         <el-table-column prop="gradeId" label="所属班级" ></el-table-column>
         <el-table-column fixed="right" label="操作" >
           <template slot-scope="scope">
@@ -138,6 +146,15 @@ export default {
       this.pageNum = pageNum;
       this.load();
     },
+    // 批量删除相关函数
+//  获取行Id
+    getRowKeys(row) {
+      return row.id;
+    },
+// 切换选择状态
+    handleSelectionChange(val) {
+      this.selectionData = val;
+    },
     // 加载班级分类信息
     loadGrade(){
       request.get("grade/alldata").then(res =>{
@@ -242,9 +259,19 @@ export default {
     exp() {
       location.href = 'http://localhost:9090/user/export?token=' + this.token
     },
+    // 调接口把选中的数据集合传给后端，后端拿到之后循环获取每个数据的Id，根据id执行删除操作
+    delBatch(){
+      request.post("user/delBatch",this.selectionData).then(res => {
+        if (res.code === '0'){
+          this.$notify.success("批量删除成功");
+          this.load();
+        } else {
+          this.$notify.error(res.msg);
+        }
+      })
+    }
 
 
-  },
-
+  }
 }
 </script>

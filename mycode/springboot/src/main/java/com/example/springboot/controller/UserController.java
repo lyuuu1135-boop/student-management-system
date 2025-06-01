@@ -25,6 +25,8 @@ import java.util.Map;
 
 import static com.example.springboot.common.ResultCode.INFO_ISNULL;
 
+import java.util.List;
+
 @CrossOrigin
 @RestController
 @RequestMapping("/user")
@@ -107,6 +109,20 @@ public class UserController {
                     e.printStackTrace();
                 }
             }
+        }
+        return Result.success();
+    }
+
+
+    /**
+     * 描述：批量删除
+     */
+    @PostMapping("/delBatch")
+    public Result delBatch(@RequestBody List<User> list){
+//        后端拿到前端传过来的集合，执行循环删除操作
+        for (User user : list) {
+//            调用Service层已经写好的删除方法
+            userService.delete(user.getId());
         }
         return Result.success();
     }
