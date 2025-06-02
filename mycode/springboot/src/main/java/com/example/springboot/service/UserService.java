@@ -41,6 +41,9 @@ public class UserService {
         if (ObjectUtil.isEmpty(user.getAvatar())) {
             user.setAvatar("http://localhost:9090/files/default.jpg");
         }
+        if (ObjectUtil.isEmpty(user.getPassword())) {
+            user.setPassword("123456");
+        }
         userDao.insertSelective(user);
         return user;
     }

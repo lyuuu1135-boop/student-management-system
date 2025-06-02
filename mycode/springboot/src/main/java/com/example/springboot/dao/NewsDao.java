@@ -17,4 +17,8 @@ public interface NewsDao extends Mapper<News> {
 
     List<News> findBySearch(@Param("search") News search);
 
+    @Select("select * from news order by time desc limit 8")
+    List<News> getNewdata();
+
+
 }
