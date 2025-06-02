@@ -25,6 +25,7 @@
             <el-menu-item index="/manager/activity">活动管理</el-menu-item>
             <el-menu-item index="/manager/record">预约管理</el-menu-item>
             <el-menu-item index="/manager/news">新闻管理</el-menu-item>
+            <el-menu-item index="/manager/takeoff">请假管理</el-menu-item>
 
           </el-submenu>
           <el-submenu index="4">

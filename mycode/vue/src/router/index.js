@@ -18,6 +18,7 @@ const routes = [
           {path: 'news', component: () => import('../views/manager/News.vue')},
           {path: 'activity', component: () => import('../views/manager/Activity.vue')},
           {path: 'record', component: () => import('../views/manager/Record.vue')},
+          {path: 'takeoff', component: () => import('../views/manager/TakeOff.vue')},
       ]
       },
     //   前台路由
