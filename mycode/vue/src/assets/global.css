@@ -3,7 +3,7 @@ body {
     margin: 0;
     padding: 0;
     /*    隐藏溢出 清除浮动*/
-    overflow: hidden;
+    /*overflow: hidden;*/
 }
 /*把所有的元素变成盒状模型:应用“box-sizing: border-box;”样式后，盒子border和padding的参数值是被包含在width和height之内的。*/
 * {

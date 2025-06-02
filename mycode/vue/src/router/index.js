@@ -20,6 +20,17 @@ const routes = [
           {path: 'record', component: () => import('../views/manager/Record.vue')},
       ]
       },
+    //   前台路由
+    {path: '/front', name: 'front', component: () => import('../views/FrontLayout.vue'),
+        // 二级路由
+        children:[
+            {path: 'index', component: () => import('../views/front/Index.vue')},
+            {path: 'activity', component: () => import('../views/front/Activity.vue')},
+            {path: 'news', component: () => import('../views/front/News.vue')},
+            {path: 'record', component: () => import('../views/front/Record.vue')},
+            {path: 'newsDetail', component: () => import('../views/front/NewsDetail.vue')},
+        ]
+    },
 ]
 
 const router = new VueRouter({
