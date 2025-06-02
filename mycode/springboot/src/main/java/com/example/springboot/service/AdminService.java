@@ -79,8 +79,13 @@ public class AdminService {
         if (ObjectUtil.isNotEmpty(dbAdmin)) {
             throw new CustomException(ResultCode.USER_EXIST_ERROR);
         }
+//     3.设置默认头像：
         if (ObjectUtil.isEmpty(admin.getAvatar())) {
             admin.setAvatar("http://localhost:9090/files/default.jpg");
+        }
+//     4.设置默认密码：
+        if (ObjectUtil.isEmpty(admin.getPassword())) {
+            admin.setPassword("123456");
         }
         adminDao.insertSelective(admin);
         return admin;
