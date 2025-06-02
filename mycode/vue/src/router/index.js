@@ -23,7 +23,7 @@ const routes = [
           {path: 'pAdmin', component: () => import('../views/manager/pAdmin.vue')},
           {path: 'pUser', component: () => import('../views/manager/pUser.vue')},
           {path: 'message', component: () => import('../views/manager/Message.vue')},
-          {path: 'password', component: () => import('../views/manager/Message.vue')},
+          {path: 'password', component: () => import('../views/manager/Password.vue')},
       ]
       },
     //   前台路由

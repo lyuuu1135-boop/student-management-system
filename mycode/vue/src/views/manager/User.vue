@@ -34,8 +34,8 @@
         <el-table-column prop="userName" label="姓名" ></el-table-column>
         <el-table-column prop="gender" label="性别" ></el-table-column>
         <el-table-column prop="age" label="年龄"></el-table-column>
-        <el-table-column prop="phone" label="电话" width="300px" ></el-table-column>
-        <el-table-column prop="gradeName" label="所属班级" width="300px" ></el-table-column>
+        <el-table-column prop="phone" label="电话"></el-table-column>
+        <el-table-column prop="gradeName" label="所属班级"></el-table-column>
         <el-table-column fixed="right" label="操作" >
           <template slot-scope="scope">
             <el-button @click="handleClick(scope.row)" type="text" size="small">查看</el-button>

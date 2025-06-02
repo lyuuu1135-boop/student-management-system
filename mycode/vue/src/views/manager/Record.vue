@@ -1,88 +1,60 @@
 <template>
-  <div class="main-content">
-    <!--    热门商品展示-->
-    <div style="background-color: rgba(180,180,238,0.07);">
-      <!--      1 文字部分-->
-      <div style="margin-bottom: 60px">
-        <div style="text-align: center;margin:0 auto;position: relative;">
-          <img src="@/assets/recordbanner.jpg" alt="" style="width: 100%;height: 500px">
-        </div>
+  <div class="tabble_ground">
+    <div class="moudle_name">预约管理</div>
+    <div class="input_button">
+      <div class="input_box">
+        <el-input placeholder="请输入预约人姓名查询" size="small"  v-model="search.userName" class="input_left"><i slot="suffix" class="el-input__icon el-icon-search"></i></el-input>
+        <el-button type="success" size="small" style="border-radius: 1px;width: 100px;text-align: center" @click="load">查询</el-button>
       </div>
     </div>
-    <div style="width: 80%; margin: 0 auto;">
-      <div class="main-line-1">
-        <div class="main-img-text-line">
-          <div class="img-text-line" v-for="obj in recordData" >
-            <div class="img-text-line-right">
-              <a class="img-text-line-title overflowShow">{{obj.activityName}}</a>
-            </div>
-            <div style="display: flex;justify-content: space-between;align-items: flex-end">
-              <div class="overflowShow" style="margin-bottom: 10px;font-size: 14px;color: #a3a4a5;margin-right: 40px" >预约人: {{obj.userName}}</div>
-              <div class="overflowShow" style="margin-bottom: 10px;font-size: 14px;color: #a3a4a5" >预约时间: {{obj.time}}</div>
-            </div>
-          </div>
-        </div>
+    <el-table :data="tableData" border style="width: 100%" :fit="true" stripe :cell-style="{ textAlign: 'center' }" :header-cell-style="{ textAlign: 'center' }">
+      <el-table-column prop="id" label="预约记录ID"></el-table-column>
+      <el-table-column prop="activityName" label="活动名"></el-table-column>
+      <el-table-column prop="userName" label="预约人"></el-table-column>
+      <el-table-column prop="time" label="预约时间"></el-table-column>
+      <el-table-column fixed="right" label="操作" v-if="user.role === 1">
+        <template slot-scope="scope">
+          <el-popconfirm title="确定删除吗？" @confirm="del(scope.row.id)" style="margin-left: 10px">
+            <el-button size="small" type="text" slot="reference" >删除</el-button>
+          </el-popconfirm>
+        </template>
+      </el-table-column>
+    </el-table>
+    <div class="block" style="text-align: right;margin-top: 50px">
+      <el-pagination
+          background
+          @current-change="handleCurrentChange"
+          :current-page="pageNum"
+          :page-size="5"
+          layout="total, prev, pager, next"
+          :total="total">
+      </el-pagination>
 
-        <!--分页样式-->
-        <div class="block" style="text-align: right;margin-top: 20px">
-          <el-pagination
-              background
-              @current-change="handleCurrentChange"
-              :current-page="pageNum"
-              :page-size="5"
-              layout="total, prev, pager, next"
-              :total="total">
-          </el-pagination>
-        </div>
-      </div>
     </div>
 
-
-    <!--      网站介绍-->
-    <div style="text-align: center;margin:50px auto" >
-      <div style="color: #999797; font-size: 14px;margin-bottom: 20px">欢迎来到我们校园官网，这里提供快捷的请假或活动申请功能，同时你还可以在本网站浏览校园新闻。 </div>
-      <div style="color: #999797; font-size: 14px;margin-bottom: 20px">在这里，您可以轻松地浏览各种校园动态，在线快捷参与校园活动。</div>
-    </div>
   </div>
 </template>
-
 <script>
 import request from "@/utils/request";
-
 export default {
-
-  data() {
-    return {
-      recordData: [],
-      search:{},
-      pageNum:1,
-      total:0
-
-    }
+  created() {
+    this.load();
   },
-  // 监听路由
-  watch: {
-    $route(to, from) {
-      if(to.path === '/front/index') {
-        location.reload()
-      }
-    }
-  },
-  mounted() {
-    this.loadRecord();
-
-  },
-  // methods：本页面所有的点击事件或者其他函数定义区
+  // 方法
   methods: {
+
+    //  当点击页码时，当前页码数赋值给data变量pageNum
     handleCurrentChange(pageNum) {
       this.pageNum = pageNum;
-      this.loadRecord();
+      this.load();
     },
+
+
     // 分页加载表格数据
-    loadRecord() {
+    load() {
       request.post("/record/page?pageNum=" + this.pageNum, this.search).then(res => {
         if (res.code === '0') {
-          this.recordData = res.data.list;
+          this.tableData = res.data.list;
           this.total = res.data.total;
         } else {
           this.$notify.error(res.msg);
@@ -90,6 +62,30 @@ export default {
       });
     },
 
+    del(id) {
+      request.delete("/record/" + id).then(res => {
+        if (res.code === '0') {
+          this.$notify.success('删除成功');
+          this.load();
+        } else {
+          this.$notify.error(res.msg);
+        }
+      });
+    },
+
+  },
+
+  data() {
+    return {
+      // 定义User对象，从缓存里取值
+      user: JSON.parse(localStorage.getItem("user") || {}),
+      input: '',
+      pageNum: 1,
+      total: 0,
+      search: {},
+      tableData: [],
+      form: {}
+    }
   }
 }
 </script>

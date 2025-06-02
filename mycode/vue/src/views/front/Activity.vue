@@ -1,48 +1,44 @@
 <template>
   <div class="main-content">
-    <div class="main-line">
-      <div class="main-line-1">
-        <div class="main-img">
-          <el-carousel height="80vh" :interval="2000">
-            <el-carousel-item v-for="(item,index) in carousel_1_1" :key="index">
-              <img :src="item" alt=""  style="height: 800px">
-            </el-carousel-item>
-          </el-carousel>
-        </div>
-      </div>
-    </div>
-
-
-
-    <!--    热门商品展示-->
-    <div style="background-color: rgba(180,180,238,0.07);padding: 20px 260px">
+    <div style="background-color: rgba(180,180,238,0.07);">
       <!--      1 文字部分-->
-      <div style="margin-top: 60px;margin-bottom: 60px">
-        <div style="text-align: center;margin:30px auto">
-          <div style="color: #2c2b2b; font-size: 28px;font-weight:550;margin-bottom: 20px; font-family: 'Dubai Medium'">活动预约</div>
+      <div style="margin-bottom: 60px">
+        <div style="text-align: center;margin:0 auto;position: relative;">
+          <img src="@/assets/activitybanner.jpg" alt="" style="width: 100%;height: 500px">
         </div>
       </div>
-      <!--   3热门商品展示-->
-      <div >
-        <el-row >
-          <el-col :span="6" v-for="obj in goodsData" style="margin-bottom: 10px;"  >
-            <el-card :body-style="{ padding: '0px' }" style="height: 400px;width: 95%;margin: auto" >
-              <img :src="obj.img" alt="" style="width: 100%;height: 300px;" class="image" @click="$router.push('/front/detail?id=' + obj.id)">
-              <div style="padding: 14px; text-align: center">
-                <div class="overflowShow" style="font-weight: 550;font-size: 16px; color:#5b5a5a;letter-spacing: 1px;margin-bottom: 24px">{{obj.name}}</div>
-                <div class="bottom clearfix">
-                  <span class="time">￥{{obj.price}}</span>
-                </div>
+    </div>
+    <div style="width: 80%; margin: 0 auto;">
+      <div class="main-line-1">
+        <div class="main-img-text-line">
+          <div class="img-text-line-activity" v-for="obj in activityData" >
+            <img :src="obj.img" alt="" style="height: 100%;width: 280px;margin-right: 20px">
+            <div class="img-text-line-right">
+              <div class="img-text-line-title overflowShow xuan-fu" >{{obj.title}} </div>
+              <div class="img-text-line-subtitle multi-overflowShow" style="font-size: 12px"><span style="margin-right: 10px;color: #8a8cb2;">发布时间</span>{{obj.time}}</div>
+            </div>
+            <div style="display: flex;justify-content: space-between;align-items: center">
+              <div class="overflowShow" style="margin-bottom: 10px;font-size: 14px;color: #a3a4a5" >
+                <el-button size="medium" type="warning" style="background-color:#8a8cb2;border-color:#8a8cb2" v-if="user.role === 2" @click="book(obj)">报名</el-button>
               </div>
-            </el-card>
-          </el-col>
-        </el-row>
+            </div>
+          </div>
+        </div>
+        <!--分页样式-->
+        <div class="block" style="text-align: right;margin-top: 20px">
+          <el-pagination
+              background
+              @current-change="handleCurrentChange"
+              :current-page="pageNum"
+              :page-size="5"
+              layout="total, prev, pager, next"
+              :total="total">
+          </el-pagination>
+        </div>
       </div>
     </div>
-
-    <!--      商城介绍-->
+    <!--      网站介绍-->
     <div style="text-align: center;margin:50px auto" >
-      <div style="color: #666666; font-size: 30px;margin-bottom: 30px">聚焦校园热点 传播青春力量</div>
       <div style="color: #999797; font-size: 14px;margin-bottom: 20px">欢迎来到我们校园官网，这里提供快捷的请假或活动申请功能，同时你还可以在本网站浏览校园新闻。 </div>
       <div style="color: #999797; font-size: 14px;margin-bottom: 20px">在这里，您可以轻松地浏览各种校园动态，在线快捷参与校园活动。</div>
     </div>
@@ -56,17 +52,13 @@ export default {
 
   data() {
     return {
-      carousel_1_1: [
-        require('@/assets/banner1.jpg'),
-        require('@/assets/banner2.jpg'),
-        require('@/assets/banner3.jpg'),
-        require('@/assets/banner4.jpg'),
-        require('@/assets/banner5.jpg'),
-      ],
-      activeName: '',
-      typeData: [],
-      goodsData: [],
-      advertisingData: [],
+      user: JSON.parse(localStorage.getItem("user") || {}),
+      activityData: [],
+      pageNum: 1,
+      total: 0,
+      search:{},
+      form:{},
+      input:''
     }
   },
   // 监听路由
@@ -78,44 +70,57 @@ export default {
     }
   },
   mounted() {
+    this.loadActivity()
 
   },
   // methods：本页面所有的点击事件或者其他函数定义区
   methods: {
-    //加载热门商品
-    load() {
-      request.get("/goods/hotgoods").then(res => {
-        if (res.code === '0') {
-          this.goodsData = res.data
-        } else {
-          this.$notify.error(res.msg)
-        }
-      })
+    handleCurrentChange(pageNum) {
+      this.pageNum = pageNum;
+      this.loadActivity();
     },
-    //加载广告位
-    loadAdvertising() {
-      request.get("/advertising").then(res => {
+
+    // 分页加载表格数据
+    loadActivity() {
+      request.post("/activity/page?pageNum=" + this.pageNum, this.search).then(res => {
         if (res.code === '0') {
-          this.advertisingData = res.data
-        } else {
-          this.$notify.error(res.msg)
-        }
-      })
-    },
-    //  加载轮播图
-    loadBanner(){
-      request.get("/banner").then(res => {
-        if (res.code === '0'){
-          this.carousel_1_1 = res.data;
-          console.log(this.carousel_1_1)
+          this.activityData = res.data.list;
+          this.total = res.data.total;
         } else {
           this.$notify.error(res.msg);
         }
+      });
+    },
+
+    book(row){
+      this.form.activityId = row.id;
+      this.form.userId = this.user.id;
+      this.form.role = this.user.role;
+      this.form.userName = this.user.userName;
+      request.post("/record", this.form).then(res => { //post请求把form对象传到后端，后端写逻辑把form存到数据库里
+        if (res.code === '0') { //如果接口调用成功，则把模态框关闭，重新加载一下数据库的数据
+          this.$notify.success("预约成功");
+          this.dialogVisible = false;
+          this.loadActivity();
+        } else {
+          this.$notify.error(res.msg); // 如果不成功，返回报错信息
+        }
       })
     },
-    handleClick(tab) {
-      this.load(tab.name)
+
+    searchActivity() {
+      let input = this.input || this.$route.query.input
+      if (!input){
+        // 如果输入框不为空，则展示所有数据
+        this.loadActivity();
+      } else {
+        // 如果表格为空，则展示按照标题模糊搜索后的分页数据
+        this.search.title = input
+        this.loadActivity();
+      }
     },
+
+
   }
 }
 </script>

@@ -76,7 +76,7 @@ export default {
           //this.$router.push("/manager/home")
 
           if(user.role ===1){
-            this.$router.push("/message/home");
+            this.$router.push("/manager/home");
           }else{
             this.$router.push("/front/index");
           }
