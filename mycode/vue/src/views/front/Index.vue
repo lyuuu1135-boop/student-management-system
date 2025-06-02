@@ -60,7 +60,7 @@
         <div style="margin-top: 60px;margin-bottom: 60px">
           <div style="text-align: left;margin:30px 0;display: flex;align-items: center">
             <div style=" font-size: 28px;font-weight:550;margin-bottom: 20px; flex: 30">最新校园资讯</div>
-            <el-button round style="flex: 1">更多校园资讯</el-button>
+            <el-button round style="flex: 1" @click="$router.push('/front/news')">更多校园资讯</el-button>
           </div>
         </div>
         <!--   3热门新闻展示-->

@@ -376,3 +376,19 @@
 .card{
     margin-right: 10px;
 }
+.overflowShow{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.img-text-line-activity{
+    display: flex;
+    width: 100%;
+    background-color: #f3f3fc;
+    height: 200px;
+    margin-bottom: 20px;
+    justify-content: center;
+    align-items: center;
+    padding-right: 50px;
+    border-radius: 10px;
+}

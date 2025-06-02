@@ -14,6 +14,7 @@
             <el-menu-item index="/front/news">新闻中心</el-menu-item>
             <el-menu-item index="/front/activity">活动预约</el-menu-item>
             <el-menu-item index="/front/record">预约记录</el-menu-item>
+            <el-menu-item index="/front/message">留言反馈</el-menu-item>
           </el-menu>
         </div>
       </div>
@@ -21,8 +22,8 @@
       <div class="header-right">
         <!--        搜索框-->
         <div style="width: 400px; margin-right: 30px;position: relative">
-          <el-input size="medium" style="width: 300px;" v-model="name" clearable placeholder="搜索"> </el-input>
-          <i class="el-icon-search" style="position: absolute;top: 44px;left: 368px;" ></i>
+          <el-input size="medium" style="width: 300px;" v-model="input" clearable placeholder="请输入活动标题搜索"> </el-input>
+          <i class="el-icon-search" style="position: absolute;top: 44px;left: 368px;" @click="search"></i>
         </div>
         <!--        登录和头像-->
         <div v-if="!user.username"  @click="$router.push('/login')" style="display: flex;">
@@ -70,7 +71,7 @@ export default {
     return {
       top: '',
       user: localStorage.getItem("user") ? JSON.parse(localStorage.getItem("user")) : {},
-      name: ''
+      input: ''
     }
   },
 
@@ -93,6 +94,11 @@ export default {
       localStorage.removeItem("user");
       this.$router.push("/login");
     },
+    // 搜索
+    search() {
+      this.$router.replace('/front/activity?input=' + this.input + '&random' + Math.random())
+      this.$refs.child.searchActivity();
+    }
 
   }
 

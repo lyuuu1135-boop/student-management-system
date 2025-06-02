@@ -58,6 +58,9 @@ public class Account {
     @Column(name = "avatar")
     private String avatar;
 
+    @Transient
+    private String Nmm;
+
 
     public Integer getId() {
         return id;
@@ -122,4 +125,10 @@ public class Account {
     public void setAvatar(String avatar) {
         this.avatar = avatar;
     }
+
+
+    public String getNmm() {
+        return Nmm;
+    }
+    public void setNmm(String nmm) {Nmm=nmm;}
 }

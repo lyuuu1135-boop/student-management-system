@@ -20,6 +20,10 @@ const routes = [
           {path: 'record', component: () => import('../views/manager/Record.vue')},
           {path: 'takeoff', component: () => import('../views/manager/TakeOff.vue')},
           {path: 'comment', component: () => import('../views/manager/Comment.vue')},
+          {path: 'pAdmin', component: () => import('../views/manager/pAdmin.vue')},
+          {path: 'pUser', component: () => import('../views/manager/pUser.vue')},
+          {path: 'message', component: () => import('../views/manager/Message.vue')},
+          {path: 'password', component: () => import('../views/manager/Message.vue')},
       ]
       },
     //   前台路由
@@ -31,7 +35,7 @@ const routes = [
             {path: 'news', component: () => import('../views/front/News.vue')},
             {path: 'record', component: () => import('../views/front/Record.vue')},
             {path: 'newsDetail', component: () => import('../views/front/NewsDetail.vue')},
-        ]
+            {path: 'message', component: () => import('../views/front/Message.vue')},]
     },
 ]
 

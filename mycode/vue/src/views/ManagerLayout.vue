@@ -27,12 +27,12 @@
             <el-menu-item index="/manager/news">新闻管理</el-menu-item>
             <el-menu-item index="/manager/takeoff">请假管理</el-menu-item>
             <el-menu-item index="/manager/comment">评论管理</el-menu-item>
+            <el-menu-item index="/manager/message">留言管理</el-menu-item>
 
           </el-submenu>
           <el-submenu index="4">
             <template slot="title"><i class="el-icon-set-up"></i>系统设置</template>
-            <el-menu-item index="3-1">选项1</el-menu-item>
-            <el-menu-item index="3-2">选项2</el-menu-item>
+            <el-menu-item index="/manager/password">修改密码</el-menu-item>
           </el-submenu>
         </el-menu>
       </el-aside>
@@ -45,10 +45,8 @@
           <el-dropdown>
             <i class="el-icon-setting" style="margin-right: 15px"></i>
             <el-dropdown-menu slot="dropdown">
-              <el-dropdown-item>个人中心</el-dropdown-item>
-              <div @click="logout()">
-                <el-dropdown-item>退出登录</el-dropdown-item>
-              </div>
+              <div @click="goToPerson"><el-dropdown-item>个人中心</el-dropdown-item></div>
+              <div @click="goToPerson"><el-dropdown-item>退出登录</el-dropdown-item></div>
             </el-dropdown-menu>
           </el-dropdown>
 
@@ -102,7 +100,16 @@ export default {
       //主动清除缓存
       localStorage.removeItem("user");
       this.$router.push("/login");
-    }
+    },
+    goToPerson() {
+      if (this.user.role === 1) {
+        this.$router.push("/end/pAdmin")
+      }
+      if (this.user.role === 2) {
+        this.$router.push("/end/pUser")
+      }
+
+    },
   }
 
 }
