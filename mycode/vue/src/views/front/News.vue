@@ -42,10 +42,9 @@
 
     <!--      商城介绍-->
     <div style="text-align: center;margin:50px auto" >
-      <div style="color: #666666; font-size: 30px;margin-bottom: 30px">海量商品 品质生活</div>
-      <div style="color: #747070; font-size: 18px;margin-bottom: 20px">全新商城 为您精心打造</div>
-      <div style="color: #999797; font-size: 14px;margin-bottom: 20px">欢迎来到我们的商城！我们提供高质量的产品和优质的服务，让您的购物体验更加愉快和舒适。 </div>
-      <div style="color: #999797; font-size: 14px;margin-bottom: 20px">在这里，您可以轻松地浏览各种商品，并享受优惠的价格和促销活动。</div>
+      <div style="color: #666666; font-size: 30px;margin-bottom: 30px">聚焦校园热点 传播青春力量</div>
+      <div style="color: #999797; font-size: 14px;margin-bottom: 20px">欢迎来到我们校园官网，这里提供快捷的请假或活动申请功能，同时你还可以在本网站浏览校园新闻。 </div>
+      <div style="color: #999797; font-size: 14px;margin-bottom: 20px">在这里，您可以轻松地浏览各种校园动态，在线快捷参与校园活动。</div>
     </div>
   </div>
 </template>

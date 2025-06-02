@@ -4,7 +4,7 @@
     <div class="header">
       <div class="header-left">
         <img src="@/assets/logo.png" alt="">
-        <div class="title">7天毕设速成教程</div>
+        <div class="title">学生管理系统</div>
       </div>
 
       <div class="header-center">
@@ -21,7 +21,7 @@
       <div class="header-right">
         <!--        搜索框-->
         <div style="width: 400px; margin-right: 30px;position: relative">
-          <el-input size="medium" style="width: 300px;" v-model="name" clearable placeholder="请输入商品名称搜索"> </el-input>
+          <el-input size="medium" style="width: 300px;" v-model="name" clearable placeholder="搜索"> </el-input>
           <i class="el-icon-search" style="position: absolute;top: 44px;left: 368px;" ></i>
         </div>
         <!--        登录和头像-->
