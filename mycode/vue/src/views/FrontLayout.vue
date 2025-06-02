@@ -101,4 +101,5 @@ export default {
 
 <style scoped>
 @import "@/assets/front.css";
+@import "@/assets/view.css";
 </style>
