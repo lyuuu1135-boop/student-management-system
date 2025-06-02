@@ -78,4 +78,12 @@ public class NewsService {
         return news;
     }
 
+    public List<News> GetNewData() {
+        return newsDao.getNewdata();
+    }
+
+    public News getById(Integer id) {
+        return newsDao.findById(id);
+    }
+
 }

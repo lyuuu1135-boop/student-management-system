@@ -65,6 +65,24 @@ public class NewsController {
 
     }
 
+    /**
+     * 查询最新发布的8条数据
+     */
+    @GetMapping("/newdata")
+    public Result getNewData(){
+
+        return Result.success(newsService.GetNewData());
+    }
+
+    /**
+     * 根据id查询
+     */
+    @GetMapping("/{id}")
+    public Result getById(@PathVariable Integer id){
+
+        return Result.success(newsService.getById(id));
+    }
+
 
 
 
